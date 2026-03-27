@@ -1621,7 +1621,7 @@ onUnmounted(() => {
       <DialogContent class="max-w-sm">
         <DialogHeader>
           <DialogTitle>Authentication Required</DialogTitle>
-          <DialogDescription>Enter your BOSS_API_TOKEN to continue. The token is stored in localStorage.</DialogDescription>
+          <DialogDescription>Enter your API token to continue. The token is stored in localStorage.</DialogDescription>
         </DialogHeader>
         <div class="flex flex-col gap-3 py-2">
           <input

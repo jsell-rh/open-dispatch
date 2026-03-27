@@ -491,7 +491,7 @@ watch(() => props.agentName, loadAgentDocuments)
               <TooltipTrigger as-child>
                 <button
                   class="flex items-center justify-center size-6 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                  aria-label="`Hear ${agentName}'s voice`"
+                  :aria-label="`Hear ${agentName}'s voice`"
                   @click="previewAgentVoice(agentName)"
                 >
                   <Volume2 class="size-3.5" />

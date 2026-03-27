@@ -267,7 +267,7 @@ async function setDueDate(value: string) {
               <DropdownMenu>
                 <DropdownMenuTrigger as-child>
                   <Button variant="outline" size="sm" class="h-7 gap-1 text-xs" :disabled="saving || !!pendingStatus">
-                    {{ pendingStatus ? TASK_STATUS_LABELS[pendingStatus] : TASK_STATUS_LABELS[task.status] }}
+                    {{ TASK_STATUS_LABELS[task.status] }}
                     <ChevronDown class="size-3" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -285,7 +285,7 @@ async function setDueDate(value: string) {
               <!-- Inline reason input shown after selecting a new status -->
               <div v-if="pendingStatus" class="flex flex-col gap-1.5 mt-1 p-2 bg-muted/40 rounded border border-border">
                 <span class="text-[10px] text-muted-foreground">
-                  Moving to <strong>{{ TASK_STATUS_LABELS[pendingStatus] }}</strong> — reason (optional):
+                  Confirm move to <strong>{{ TASK_STATUS_LABELS[pendingStatus] }}</strong> — reason (optional):
                 </span>
                 <input
                   v-model="pendingReason"

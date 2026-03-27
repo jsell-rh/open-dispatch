@@ -291,6 +291,7 @@ onUnmounted(() => {
             v-model="filterSearch"
             type="search"
             placeholder="Search tasks…"
+            aria-label="Search tasks"
             class="pl-6 pr-2 h-7 text-xs border border-border rounded bg-background outline-none focus:border-primary w-32 sm:w-40"
             data-search-focus
           />
@@ -375,6 +376,7 @@ onUnmounted(() => {
             v-model="filterSearch"
             type="search"
             placeholder="Search tasks…"
+            aria-label="Search tasks"
             class="pl-6 pr-2 h-8 text-sm border border-border rounded bg-background outline-none focus:border-primary w-full"
           />
         </div>
@@ -427,16 +429,20 @@ onUnmounted(() => {
     </div>
 
     <!-- Error state -->
-    <div v-if="error" class="px-6 py-3 bg-destructive/10 text-destructive text-sm border-b border-border">
-      {{ error }}
+    <div v-if="error" class="px-6 py-3 bg-destructive/10 text-destructive text-sm border-b border-border flex items-center gap-3">
+      <span class="flex-1">{{ error }}</span>
+      <Button variant="outline" size="sm" class="shrink-0 text-destructive border-destructive/40 hover:bg-destructive/10" @click="loadTasks">Retry</Button>
     </div>
 
     <!-- Loading skeleton -->
-    <div v-if="loading && tasks.length === 0" class="flex items-center justify-center flex-1 text-muted-foreground text-sm">
-      Loading tasks…
+    <div v-if="loading && tasks.length === 0" class="flex flex-col items-center justify-center flex-1 text-muted-foreground gap-3">
+      <div class="h-6 w-6 animate-spin rounded-full border-2 border-muted-foreground border-t-primary" role="status">
+        <span class="sr-only">Loading tasks...</span>
+      </div>
+      <span class="text-sm">Loading tasks…</span>
     </div>
 
-    <!-- No results state -->
+    <!-- No results state (filters active) -->
     <div
       v-else-if="filteredTasks.length === 0 && (filterSearch || filterAssignee || filterLabel || filterOverdueOnly)"
       class="flex flex-col items-center justify-center flex-1 text-muted-foreground text-sm gap-2"
@@ -446,6 +452,24 @@ onUnmounted(() => {
         class="text-xs text-primary hover:underline"
         @click="filterSearch = ''; filterAssignee = ''; filterLabel = ''; filterOverdueOnly = false"
       >Clear filters</button>
+    </div>
+
+    <!-- Empty state (no tasks at all) -->
+    <div
+      v-else-if="tasks.length === 0 && !loading"
+      class="flex flex-col items-center justify-center flex-1 text-muted-foreground font-text text-center gap-3 px-4"
+    >
+      <div class="rounded-full bg-muted p-3.5">
+        <Plus class="size-6 opacity-50" aria-hidden="true" />
+      </div>
+      <div>
+        <p class="text-base font-medium text-foreground">No tasks yet</p>
+        <p class="text-sm mt-1">Create a task to start tracking work for this space.</p>
+      </div>
+      <Button size="sm" @click="newTaskInitialStatus = 'backlog'; newTaskOpen = true">
+        <Plus class="size-4 mr-1" />
+        New Task
+      </Button>
     </div>
 
     <!-- Board -->

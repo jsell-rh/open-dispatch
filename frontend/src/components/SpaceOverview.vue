@@ -564,7 +564,7 @@ const activeSections = computed(() => [
                 @click="emit('broadcast')"
               >
                 <Radio class="size-4" />
-                Nudge All ({{ agentCount }})
+                Nudge All
               </Button>
             </TooltipTrigger>
             <TooltipContent>
