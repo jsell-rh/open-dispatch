@@ -104,6 +104,7 @@ watch(() => props.messages.length, (newLen, oldLen) => {
 // Scroll to bottom when switching to a different agent
 watch(() => props.agentName, () => {
   newMessageCount.value = 0
+  isAtBottom.value = true
   scrollToBottom()
 })
 
@@ -173,7 +174,7 @@ const enrichedMessages = computed((): MessageEntry[] => {
         </div>
       </div>
 
-      <div v-else class="flex flex-col gap-0.5" aria-live="polite">
+      <div v-else class="flex flex-col gap-0.5">
         <template
           v-for="entry in enrichedMessages"
           :key="entry.type === 'day-separator' ? entry.key : entry.msg.id"
@@ -335,14 +336,14 @@ const enrichedMessages = computed((): MessageEntry[] => {
           <TooltipTrigger as-child>
             <Button
               size="sm"
-              :disabled="!messageText.trim() || !sessionActive"
+              :disabled="!messageText.trim() || sessionActive === false"
               :aria-label="`Send message to ${agentName}`"
               @click="send"
             >
               <SendHorizontal class="size-4" /> Send
             </Button>
           </TooltipTrigger>
-          <TooltipContent v-if="!sessionActive">
+          <TooltipContent v-if="sessionActive === false">
             Cannot send: {{ agentName }} has no active session. Messages won't be delivered.
           </TooltipContent>
         </Tooltip>

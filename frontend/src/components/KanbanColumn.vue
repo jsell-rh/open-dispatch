@@ -103,7 +103,7 @@ const statusHeaderClass: Record<TaskStatus, string> = {
         </span>
         <button
           class="rounded p-0.5 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center md:min-h-0 md:min-w-0"
-          title="Add task to this column"
+          :aria-label="`Add task to ${TASK_STATUS_LABELS[status]} column`"
           @click.stop="emit('create-in-column', status)"
         >
           <Plus class="size-3.5" />
@@ -139,25 +139,26 @@ const statusHeaderClass: Record<TaskStatus, string> = {
       <button
         v-if="hiddenDoneCount > 0 || (status === 'done' && doneExpanded && tasks.length > DONE_COLLAPSE_THRESHOLD)"
         class="w-full flex items-center justify-center gap-1 py-1.5 text-[11px] text-muted-foreground hover:text-foreground hover:bg-muted rounded transition-colors"
+        :aria-expanded="doneExpanded"
+        :aria-label="doneExpanded ? 'Show fewer done tasks' : `Show ${hiddenDoneCount} more done tasks`"
         @click="doneExpanded = !doneExpanded"
       >
-        <ChevronDown v-if="!doneExpanded" class="size-3" />
-        <ChevronUp v-else class="size-3" />
+        <ChevronDown v-if="!doneExpanded" class="size-3" aria-hidden="true" />
+        <ChevronUp v-else class="size-3" aria-hidden="true" />
         {{ doneExpanded ? 'Show fewer' : `Show ${hiddenDoneCount} more` }}
       </button>
-      <div
+      <button
         v-if="tasks.length === 0"
-        class="flex-1 flex flex-col items-center justify-center py-8 text-center gap-2 cursor-pointer select-none rounded-md hover:bg-muted/60 transition-colors"
-        title="Click or double-click to add a task"
+        class="flex-1 flex flex-col items-center justify-center py-8 text-center gap-2 rounded-md hover:bg-muted/60 transition-colors w-full"
+        :aria-label="`No tasks in ${TASK_STATUS_LABELS[status]}. Click to add a task.`"
         @click="emit('create-in-column', status)"
-        @dblclick="emit('create-in-column', status)"
       >
         <div class="rounded-full bg-muted p-2.5">
           <LayoutList class="size-4 text-muted-foreground/50" aria-hidden="true" />
         </div>
         <p class="text-[11px] text-muted-foreground">No tasks</p>
-        <p class="text-[10px] text-muted-foreground/50">Click or double-click to add</p>
-      </div>
+        <p class="text-[10px] text-muted-foreground/50">Click to add</p>
+      </button>
     </div>
   </div>
 </template>

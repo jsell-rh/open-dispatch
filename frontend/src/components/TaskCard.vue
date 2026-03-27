@@ -4,7 +4,7 @@ import { TASK_PRIORITY_LABELS, TASK_PRIORITY_COLOR } from '@/types'
 import { computed } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import AgentAvatar from './AgentAvatar.vue'
-import { MessageSquare, GitBranch, ChevronsUpDown, ListTree, Calendar, AlertTriangle } from 'lucide-vue-next'
+import { MessageSquare, GitBranch, CornerDownRight, ListTree, Calendar, AlertTriangle } from 'lucide-vue-next'
 
 const props = defineProps<{
   task: Task
@@ -62,16 +62,19 @@ function onDragStart(e: DragEvent) {
       dragging ? 'opacity-85 rotate-2 scale-[1.03] shadow-2xl shadow-black/20 cursor-grabbing !border-primary/30 z-10' : '',
       isStale ? 'border-amber-500/60 bg-amber-500/5' : 'border-border',
     ]"
+    role="button"
+    tabindex="0"
     draggable="true"
     @click="emit('click', task)"
+    @keydown.enter.space.prevent="emit('click', task)"
     @dragstart="onDragStart"
   >
     <!-- ID + Priority row -->
     <div class="flex items-center justify-between gap-2 mb-1.5">
       <div class="flex items-center gap-1.5">
         <span class="text-[10px] font-mono text-muted-foreground">{{ task.id }}</span>
-        <span v-if="task.parent_task" class="flex items-center gap-0.5 text-[9px] text-muted-foreground/70" :title="`Subtask of ${task.parent_task}`">
-          <ChevronsUpDown class="size-2.5" />
+        <span v-if="task.parent_task" class="flex items-center gap-0.5 text-[9px] text-muted-foreground/70" :title="`Subtask of ${task.parent_task}`" :aria-label="`Subtask of ${task.parent_task}`">
+          <CornerDownRight class="size-2.5" aria-hidden="true" />
           {{ task.parent_task }}
         </span>
         <span v-if="isStale" class="flex items-center gap-0.5 text-[10px] text-amber-500 font-medium" title="No update for >1 hour">
@@ -121,12 +124,12 @@ function onDragStart(e: DragEvent) {
           <Calendar class="size-3" />
           {{ dueDateLabel }}
         </span>
-        <span v-if="task.subtasks && task.subtasks.length" class="flex items-center gap-0.5 text-[10px] text-muted-foreground" :title="`${task.subtasks.length} subtask(s)`">
-          <ListTree class="size-3" />
+        <span v-if="task.subtasks && task.subtasks.length" class="flex items-center gap-0.5 text-[10px] text-muted-foreground" :title="`${task.subtasks.length} subtask(s)`" :aria-label="`${task.subtasks.length} subtask${task.subtasks.length === 1 ? '' : 's'}`">
+          <ListTree class="size-3" aria-hidden="true" />
           {{ task.subtasks.length }}
         </span>
-        <span v-if="task.linked_branch" class="flex items-center gap-0.5 text-[10px] text-muted-foreground">
-          <GitBranch class="size-3" />
+        <span v-if="task.linked_branch" class="flex items-center gap-0.5 text-[10px] text-muted-foreground" :aria-label="`Linked branch: ${task.linked_branch}`">
+          <GitBranch class="size-3" aria-hidden="true" />
         </span>
         <span v-if="commentCount > 0" class="flex items-center gap-0.5 text-[10px] text-muted-foreground">
           <MessageSquare class="size-3" />

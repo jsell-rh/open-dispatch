@@ -45,6 +45,7 @@ const assignedTo = ref(props.initialAssignee ?? '')
 const parentTask = ref(props.parentTaskId ?? '')
 const dueDate = ref('')
 const submitting = ref(false)
+const submitError = ref('')
 
 function reset() {
   title.value = ''
@@ -54,11 +55,13 @@ function reset() {
   assignedTo.value = props.initialAssignee ?? ''
   parentTask.value = props.parentTaskId ?? ''
   dueDate.value = ''
+  submitError.value = ''
 }
 
 async function submit() {
   if (!title.value.trim()) return
   submitting.value = true
+  submitError.value = ''
   try {
     await api.createTask(props.space.name, {
       title: title.value.trim(),
@@ -72,6 +75,8 @@ async function submit() {
     reset()
     emit('created')
     emit('update:open', false)
+  } catch {
+    submitError.value = 'Failed to create task. Please try again.'
   } finally {
     submitting.value = false
   }
@@ -89,8 +94,9 @@ async function submit() {
       <form class="flex flex-col gap-4 py-2" @submit.prevent="submit">
         <!-- Title -->
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Title *</label>
+          <label for="new-task-title" class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Title *</label>
           <Input
+            id="new-task-title"
             v-model="title"
             placeholder="Task title"
             autofocus
@@ -100,8 +106,9 @@ async function submit() {
 
         <!-- Description -->
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Description</label>
+          <label for="new-task-description" class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Description</label>
           <Textarea
+            id="new-task-description"
             v-model="description"
             placeholder="Optional description (markdown supported)"
             class="text-sm min-h-[80px] resize-none"
@@ -227,6 +234,8 @@ async function submit() {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+
+        <p v-if="submitError" role="alert" class="text-xs text-destructive">{{ submitError }}</p>
 
         <DialogFooter>
           <Button type="button" variant="outline" @click="emit('update:open', false)">Cancel</Button>
