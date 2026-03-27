@@ -305,7 +305,7 @@ defineExpose({ openNewSpaceDialog })
     <SidebarHeader class="p-4">
       <div class="flex items-center gap-2">
         <div class="h-6 w-1 rounded-full bg-primary" aria-hidden="true" />
-        <h2 class="text-lg font-semibold tracking-tight">oDispatch</h2>
+        <h2 class="text-lg font-semibold tracking-tight">OpenDispatch</h2>
       </div>
       <div class="flex items-center gap-1.5 mt-1 text-xs text-amber-600 dark:text-amber-400">
         <Crown class="size-3 shrink-0" aria-hidden="true" />
@@ -341,7 +341,7 @@ defineExpose({ openNewSpaceDialog })
                 <TooltipTrigger as-child>
                   <SidebarMenuButton
                     :data-active="space.name === selectedSpace"
-                    :aria-current="space.name === selectedSpace ? 'true' : undefined"
+                    :aria-current="space.name === selectedSpace ? 'page' : undefined"
                     class="flex flex-col items-start h-auto py-2 gap-0.5"
                     @click="handleSelectSpace(space.name)"
                   >
@@ -435,7 +435,7 @@ defineExpose({ openNewSpaceDialog })
                     <TooltipTrigger as-child>
                       <SidebarMenuButton
                         :data-active="space.name === selectedSpace"
-                        :aria-current="space.name === selectedSpace ? 'true' : undefined"
+                        :aria-current="space.name === selectedSpace ? 'page' : undefined"
                         class="flex flex-col items-start h-auto py-2 gap-0.5 opacity-60"
                         @click="handleSelectSpace(space.name)"
                       >
@@ -567,7 +567,7 @@ defineExpose({ openNewSpaceDialog })
                     size="lg"
                     class="py-3 h-auto min-h-12"
                     :data-active="name === selectedAgent"
-                    :aria-current="name === selectedAgent ? 'true' : undefined"
+                    :aria-current="name === selectedAgent ? 'page' : undefined"
                     :aria-label="`${name} — ${statusLabel(agent.status)}`"
                     @click="handleSelectAgent(name)"
                   >
@@ -674,7 +674,7 @@ defineExpose({ openNewSpaceDialog })
                       <SidebarMenuButton
                         class="py-1 h-8 opacity-60"
                         :data-active="name === selectedAgent"
-                        :aria-current="name === selectedAgent ? 'true' : undefined"
+                        :aria-current="name === selectedAgent ? 'page' : undefined"
                         :aria-label="`${name} — ${statusLabel(agent.status)}`"
                         @click="handleSelectAgent(name)"
                       >

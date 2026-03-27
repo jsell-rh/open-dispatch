@@ -1238,7 +1238,7 @@ onUnmounted(() => {
               class="text-primary font-bold text-lg font-sans hover:text-primary/80 transition-colors cursor-pointer"
               aria-label="Navigate to home"
               @click="router.push('/')"
-            >oDispatch</button>
+            >OpenDispatch</button>
             <template v-if="selectedSpace">
               <span class="text-muted-foreground">/</span>
               <button

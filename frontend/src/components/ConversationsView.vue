@@ -264,7 +264,13 @@ function handleListboxKeydown(e: KeyboardEvent) {
   } else if (e.key === 'End') {
     e.preventDefault()
     selectedKey.value = list[list.length - 1]!.key
+  } else {
+    return
   }
+  // Scroll keyboard-selected item into view
+  nextTick(() => {
+    document.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+  })
 }
 
 // selectedConversation — includes virtual entry for preselectAgent with no history
@@ -734,9 +740,19 @@ watch(composeRecipient, async (agent) => {
 
       <!-- List -->
       <ScrollArea class="flex-1 min-h-0">
+        <!-- Loading state -->
+        <div
+          v-if="messagesLoading && filteredConversations.length === 0"
+          class="flex flex-col items-center justify-center h-40 text-muted-foreground"
+          role="status"
+        >
+          <Loader2 class="size-5 animate-spin mb-2" aria-hidden="true" />
+          <p class="text-xs">Loading conversations…</p>
+        </div>
+
         <!-- Empty state -->
         <div
-          v-if="filteredConversations.length === 0"
+          v-else-if="filteredConversations.length === 0"
           class="flex flex-col items-center justify-center h-40 text-center text-muted-foreground p-4"
           role="status"
         >
@@ -1194,8 +1210,15 @@ watch(composeRecipient, async (agent) => {
         </Transition>
 
         <!-- Note shown when operator is not a participant (agent-to-agent thread) -->
-        <div v-if="selectedConversation && !composeRecipient" class="border-t p-3 shrink-0">
-          <p class="text-xs text-muted-foreground text-center italic">Compose is only available in operator ↔ agent threads</p>
+        <div v-if="selectedConversation && !composeRecipient" class="border-t p-3 shrink-0 bg-muted/30">
+          <div class="flex items-start gap-2 text-xs text-muted-foreground">
+            <MessageSquare class="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              This is an agent-to-agent conversation — you can observe but not participate.
+              To message an agent directly, use the
+              <button class="text-primary hover:underline" @click="openNewMsgPicker">New Message</button> button.
+            </span>
+          </div>
         </div>
 
         <!-- Inline compose box — only when operator is a participant -->
